@@ -1,0 +1,156 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+html {
+  scroll-behavior: smooth;
+}
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-background: #0d0d0d;
+  --color-foreground: #e6e6e6;
+
+  --color-card: #141414;
+  --color-card-foreground: #e6e6e6;
+
+  --color-popover: #141414;
+  --color-popover-foreground: #e6e6e6;
+
+  --color-primary: #00e5ff;
+  --color-primary-foreground: #0d0d0d;
+
+  --color-secondary: #1f1f1f;
+  --color-secondary-foreground: #e6e6e6;
+
+  --color-muted: #262626;
+  --color-muted-foreground: #8c8c8c;
+
+  --color-accent: #00e5ff;
+  --color-accent-foreground: #0d0d0d;
+
+  --color-destructive: #ef4444;
+  --color-destructive-foreground: #f8fafc;
+
+  --color-border: #292929;
+  --color-input: #292929;
+  --color-ring: #00e5ff;
+
+  --radius: 0.5rem;
+  --font-display: "Fira Code", monospace;
+  --font-body: "Inter", sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body);
+}
+
+@layer base {
+  :root {
+    --background: 0 0% 5%;
+    --foreground: 0 0% 90%;
+
+    --card: 0 0% 8%;
+    --card-foreground: 0 0% 90%;
+
+    --popover: 0 0% 8%;
+    --popover-foreground: 0 0% 90%;
+
+    --primary: 187 100% 50%;
+    --primary-foreground: 0 0% 5%;
+
+    --secondary: 0 0% 12%;
+    --secondary-foreground: 0 0% 90%;
+
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 55%;
+
+    --accent: 187 100% 50%;
+    --accent-foreground: 0 0% 5%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 0 0% 16%;
+    --input: 0 0% 16%;
+    --ring: 187 100% 50%;
+
+    --radius: 0.5rem;
+  }
+}
+
+.text-gradient {
+  background-image: linear-gradient(
+    135deg,
+    hsl(187 100% 50%),
+    hsl(187 80% 65%)
+  );
+}
+
+.section-title {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+.glow-border {
+  border: 1px solid hsl(187 100% 50% / 0.3);
+}
+
+.hover-glow {
+  transition:
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.hover-glow:hover {
+  box-shadow: 0 0 20px hsl(187 100% 50% / 0.15);
+  border-color: hsl(187 100% 50% / 0.6);
+}
+
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms;
+}
+.logo:hover {
+  filter: drop-shadow(0 0 2em #646cffaa);
+}
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em #61dafbaa);
+}
+
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
+}
+
+.card {
+  padding: 2em;
+}
+
+.read-the-docs {
+  color: #888;
+}
